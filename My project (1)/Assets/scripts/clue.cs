@@ -6,10 +6,14 @@ public class clue : MonoBehaviour
 
     Outline outline;
 
+    PauseMenu pauseMenu;
+
 
     private void Awake()
     {
-        outline = GetComponent<Outline>();        
+        outline = GetComponent<Outline>();      
+        
+        pauseMenu = GameObject.Find("PauseMenu").GetComponent<PauseMenu>();
     }
 
 
@@ -25,31 +29,24 @@ public class clue : MonoBehaviour
         
     }
 
-  public void OnHover()
-    {
-        Debug.Log("I WAS HOVERED");
-    }
-    public void OnClick()
-    {
-        Debug.Log("I WAS CLICKED");
-    }
-
     private void OnMouseExit()
     {
-        outline.enabled = false;
-        outline.OutlineWidth = 0;
+            outline.enabled = false;
+            outline.OutlineWidth = 0;
 
-        isHovering = false;
+            isHovering = false;
+        
+
 
     }
 
     private void OnMouseEnter()
     {
-        outline.enabled = true;
-        outline.OutlineWidth = 1;
-
-        isHovering = true;
-
-        Debug.Log("I WAS HOVERED");
+        if(pauseMenu.isPaused == false)
+        {
+            outline.enabled = true;
+            outline.OutlineWidth = 5;
+            isHovering = true;
+        }
     }
 }
