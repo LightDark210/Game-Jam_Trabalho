@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UIElements.Experimental;
 
 public class clue : MonoBehaviour
 {
@@ -8,12 +9,19 @@ public class clue : MonoBehaviour
 
     PauseMenu pauseMenu;
 
+     Dialog dialog;
+
+
+    bool reading = false;
 
     private void Awake()
     {
-        outline = GetComponent<Outline>();      
+        outline = GetComponent<Outline>();    
         
-        pauseMenu = GameObject.Find("PauseMenu").GetComponent<PauseMenu>();
+        pauseMenu = GetComponent<PauseMenu>();
+
+        dialog = FindObjectOfType<Dialog>();
+
     }
 
 
@@ -26,27 +34,61 @@ public class clue : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (isHovering && Input.GetMouseButtonDown(0))
+        {
+            Interaction();
+        }
+    }
+
+  public void OnHover()
+    {
+        Debug.Log("I WAS HOVERED");
+    }
+    public void OnClick()
+    {
+        Debug.Log("I WAS CLICKED");
     }
 
     private void OnMouseExit()
     {
-            outline.enabled = false;
-            outline.OutlineWidth = 0;
+        outline.enabled = false;
+        outline.OutlineWidth = 0;
 
-            isHovering = false;
-        
-
+        isHovering = false;
 
     }
 
     private void OnMouseEnter()
     {
-        if(pauseMenu.isPaused == false)
+        if(pauseMenu == null || !pauseMenu.isPaused)
         {
-            outline.enabled = true;
-            outline.OutlineWidth = 5;
-            isHovering = true;
+            if(!reading)
+            {
+                outline.enabled = true;
+                outline.OutlineWidth = 5;
+
+                isHovering = true;  
+            }
+
+
+
         }
+
+
     }
+
+
+    private void Interaction()
+    {
+              // reading = true;
+               dialog.DialogTest();
+            
+
+    }
+
+    public void UpdateReadability(bool readable) // -> chamado no Globais que é chamado no Dialog.cs
+    {
+        reading = readable;
+    }
+
 }
