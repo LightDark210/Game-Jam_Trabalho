@@ -5,26 +5,35 @@ public class Settings : MonoBehaviour
 {
     public GameObject settingsPanel;
     public Slider volumeSlider;
+    public AudioSource musicSource;
 
     void Start()
     {
-        settingsPanel.SetActive(false);
-        volumeSlider.value = AudioListener.volume;
-        volumeSlider.onValueChanged.AddListener(SetVolume);
+        if (settingsPanel != null)
+            settingsPanel.SetActive(false);
+
+        if (volumeSlider != null && musicSource != null)
+        {
+            volumeSlider.value = musicSource.volume;
+            volumeSlider.onValueChanged.AddListener(SetMusicVolume);
+        }
     }
 
     public void OpenSettings()
     {
-        settingsPanel.SetActive(true);
+        if (settingsPanel != null)
+            settingsPanel.SetActive(true);
     }
 
     public void CloseSettings()
     {
-        settingsPanel.SetActive(false);
+        if (settingsPanel != null)
+            settingsPanel.SetActive(false);
     }
 
-    public void SetVolume(float value)
+    public void SetMusicVolume(float value)
     {
-        AudioListener.volume = value;
+        if (musicSource != null)
+            musicSource.volume = value;
     }
 }
