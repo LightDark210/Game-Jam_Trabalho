@@ -1,49 +1,45 @@
 using UnityEngine;
-using UnityEngine.UIElements.Experimental;
 
 public class clue : MonoBehaviour
 {
+    [Header("Diálogo deste objeto")]
+    [SerializeField] private TextAsset dialogoJson;   // arrasta aqui o .json
+
     bool isHovering = false;
+    bool reading = false;
 
     Outline outline;
-
     PauseMenu pauseMenu;
-
-     Dialog dialog;
-
-
-    bool reading = false;
+    Dialog dialog;
 
     private void Awake()
     {
-        outline = GetComponent<Outline>();    
-        
-        pauseMenu = GetComponent<PauseMenu>();
+        outline = GetComponent<Outline>();
+
+        // O PauseMenu está no objeto do EventSystem, não neste objeto -> tem de ser FindObjectOfType
+        pauseMenu = FindObjectOfType<PauseMenu>();
 
         dialog = FindObjectOfType<Dialog>();
-
     }
 
+    private void OnEnable() { Dialog.AoTerminar += DialogoTerminou; }
+    private void OnDisable() { Dialog.AoTerminar -= DialogoTerminou; }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
     void Update()
     {
+        if (Dialog.EmDialogo) return; // enquanto fala, não reage a cliques
+
         if (isHovering && Input.GetMouseButtonDown(0))
         {
             Interaction();
         }
     }
 
-  public void OnHover()
+    public void OnHover()
     {
         Debug.Log("I WAS HOVERED");
     }
+
     public void OnClick()
     {
         Debug.Log("I WAS CLICKED");
@@ -51,44 +47,46 @@ public class clue : MonoBehaviour
 
     private void OnMouseExit()
     {
-        outline.enabled = false;
-        outline.OutlineWidth = 0;
-
+        SetOutline(false);
         isHovering = false;
-
     }
 
     private void OnMouseEnter()
     {
-        if(pauseMenu == null || !pauseMenu.isPaused)
+        if (Dialog.EmDialogo) return;
+
+        if (pauseMenu == null || !pauseMenu.isPaused)
         {
-            if(!reading)
+            if (!reading)
             {
-                outline.enabled = true;
-                outline.OutlineWidth = 5;
-
-                isHovering = true;  
+                SetOutline(true);
+                isHovering = true;
             }
-
-
-
         }
-
-
     }
-
 
     private void Interaction()
     {
-              // reading = true;
-               dialog.DialogTest();
-            
+        SetOutline(false);
+        isHovering = false;
 
+        dialog.IniciarDialogo(dialogoJson);
     }
 
-    public void UpdateReadability(bool readable) // -> chamado no Globais que é chamado no Dialog.cs
+    private void DialogoTerminou()
+    {
+        reading = false; // volta a poder ser interagido
+    }
+
+    public void UpdateReadability(bool readable) // chamado pelo VariaveisGlobais
     {
         reading = readable;
     }
 
+    private void SetOutline(bool on)
+    {
+        if (outline == null) return;
+        outline.enabled = on;
+        outline.OutlineWidth = on ? 5 : 0;
+    }
 }

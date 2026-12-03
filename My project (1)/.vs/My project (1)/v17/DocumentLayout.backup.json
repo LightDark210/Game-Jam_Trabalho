@@ -1,21 +1,29 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\2026156558\\repositorio\\Game-Jam_Trabalho\\My project (1)\\",
+  "WorkspaceRootPath": "C:\\Users\\xavie\\Desktop\\Repositorios\\Game-Jam_Trabalho\\My project (1)\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{E1CE1FEE-67BE-6533-73AA-CC578BE80DCD}|Assembly-CSharp.csproj|c:\\users\\2026156558\\repositorio\\game-jam_trabalho\\my project (1)\\assets\\scripts\\clue.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E1CE1FEE-67BE-6533-73AA-CC578BE80DCD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\clue.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E1CE1FEE-67BE-6533-73AA-CC578BE80DCD}|Assembly-CSharp.csproj|c:\\users\\2026156558\\repositorio\\game-jam_trabalho\\my project (1)\\assets\\scripts\\dialog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{E1CE1FEE-67BE-6533-73AA-CC578BE80DCD}|Assembly-CSharp.csproj|c:\\users\\xavie\\desktop\\repositorios\\game-jam_trabalho\\my project (1)\\assets\\scripts\\dialog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E1CE1FEE-67BE-6533-73AA-CC578BE80DCD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\dialog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E1CE1FEE-67BE-6533-73AA-CC578BE80DCD}|Assembly-CSharp.csproj|C:\\Users\\2026156558\\repositorio\\Game-Jam_Trabalho\\My project (1)\\assets\\scripts\\pausemenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{E1CE1FEE-67BE-6533-73AA-CC578BE80DCD}|Assembly-CSharp.csproj|C:\\Users\\xavie\\Desktop\\Repositorios\\Game-Jam_Trabalho\\My project (1)\\assets\\scripts\\variaveisglobais.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E1CE1FEE-67BE-6533-73AA-CC578BE80DCD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\variaveisglobais.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E1CE1FEE-67BE-6533-73AA-CC578BE80DCD}|Assembly-CSharp.csproj|C:\\Users\\xavie\\Desktop\\Repositorios\\Game-Jam_Trabalho\\My project (1)\\assets\\scripts\\pausemenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E1CE1FEE-67BE-6533-73AA-CC578BE80DCD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\pausemenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E1CE1FEE-67BE-6533-73AA-CC578BE80DCD}|Assembly-CSharp.csproj|C:\\Users\\2026156558\\repositorio\\Game-Jam_Trabalho\\My project (1)\\assets\\scripts\\scenemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{E1CE1FEE-67BE-6533-73AA-CC578BE80DCD}|Assembly-CSharp.csproj|C:\\Users\\xavie\\Desktop\\Repositorios\\Game-Jam_Trabalho\\My project (1)\\assets\\scripts\\dialogodados.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E1CE1FEE-67BE-6533-73AA-CC578BE80DCD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\dialogodados.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E1CE1FEE-67BE-6533-73AA-CC578BE80DCD}|Assembly-CSharp.csproj|C:\\Users\\xavie\\Desktop\\Repositorios\\Game-Jam_Trabalho\\My project (1)\\assets\\scripts\\clue.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E1CE1FEE-67BE-6533-73AA-CC578BE80DCD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\clue.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E1CE1FEE-67BE-6533-73AA-CC578BE80DCD}|Assembly-CSharp.csproj|C:\\Users\\xavie\\Desktop\\Repositorios\\Game-Jam_Trabalho\\My project (1)\\assets\\scripts\\scenemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E1CE1FEE-67BE-6533-73AA-CC578BE80DCD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\scenemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -26,17 +34,41 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "DialogoDados.cs",
+              "DocumentMoniker": "C:\\Users\\xavie\\Desktop\\Repositorios\\Game-Jam_Trabalho\\My project (1)\\Assets\\scripts\\DialogoDados.cs",
+              "RelativeDocumentMoniker": "Assets\\scripts\\DialogoDados.cs",
+              "ToolTip": "C:\\Users\\xavie\\Desktop\\Repositorios\\Game-Jam_Trabalho\\My project (1)\\Assets\\scripts\\DialogoDados.cs",
+              "RelativeToolTip": "Assets\\scripts\\DialogoDados.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T17:17:53.589Z"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 1,
+              "Title": "VariaveisGlobais.cs",
+              "DocumentMoniker": "C:\\Users\\xavie\\Desktop\\Repositorios\\Game-Jam_Trabalho\\My project (1)\\Assets\\scripts\\VariaveisGlobais.cs",
+              "RelativeDocumentMoniker": "Assets\\scripts\\VariaveisGlobais.cs",
+              "ToolTip": "C:\\Users\\xavie\\Desktop\\Repositorios\\Game-Jam_Trabalho\\My project (1)\\Assets\\scripts\\VariaveisGlobais.cs",
+              "RelativeToolTip": "Assets\\scripts\\VariaveisGlobais.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T11:50:31.866Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
               "Title": "Dialog.cs",
-              "DocumentMoniker": "C:\\Users\\2026156558\\repositorio\\Game-Jam_Trabalho\\My project (1)\\Assets\\scripts\\Dialog.cs",
+              "DocumentMoniker": "C:\\Users\\xavie\\Desktop\\Repositorios\\Game-Jam_Trabalho\\My project (1)\\Assets\\scripts\\Dialog.cs",
               "RelativeDocumentMoniker": "Assets\\scripts\\Dialog.cs",
-              "ToolTip": "C:\\Users\\2026156558\\repositorio\\Game-Jam_Trabalho\\My project (1)\\Assets\\scripts\\Dialog.cs",
+              "ToolTip": "C:\\Users\\xavie\\Desktop\\Repositorios\\Game-Jam_Trabalho\\My project (1)\\Assets\\scripts\\Dialog.cs",
               "RelativeToolTip": "Assets\\scripts\\Dialog.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAA2AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-02T11:20:38.544Z",
               "EditorCaption": ""
@@ -45,40 +77,37 @@
               "$type": "Document",
               "DocumentIndex": 2,
               "Title": "PauseMenu.cs",
-              "DocumentMoniker": "C:\\Users\\2026156558\\repositorio\\Game-Jam_Trabalho\\My project (1)\\Assets\\scripts\\PauseMenu.cs",
+              "DocumentMoniker": "C:\\Users\\xavie\\Desktop\\Repositorios\\Game-Jam_Trabalho\\My project (1)\\Assets\\scripts\\PauseMenu.cs",
               "RelativeDocumentMoniker": "Assets\\scripts\\PauseMenu.cs",
-              "ToolTip": "C:\\Users\\2026156558\\repositorio\\Game-Jam_Trabalho\\My project (1)\\Assets\\scripts\\PauseMenu.cs",
+              "ToolTip": "C:\\Users\\xavie\\Desktop\\Repositorios\\Game-Jam_Trabalho\\My project (1)\\Assets\\scripts\\PauseMenu.cs",
               "RelativeToolTip": "Assets\\scripts\\PauseMenu.cs",
-              "ViewState": "AgIAAAUAAAAAAAAAAAAAwBEAAAAdAAAAAAAAAA==",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAAwBUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T11:01:22.328Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-02T11:01:22.328Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 5,
               "Title": "SceneManager.cs",
-              "DocumentMoniker": "C:\\Users\\2026156558\\repositorio\\Game-Jam_Trabalho\\My project (1)\\Assets\\scripts\\SceneManager.cs",
+              "DocumentMoniker": "C:\\Users\\xavie\\Desktop\\Repositorios\\Game-Jam_Trabalho\\My project (1)\\Assets\\scripts\\SceneManager.cs",
               "RelativeDocumentMoniker": "Assets\\scripts\\SceneManager.cs",
-              "ToolTip": "C:\\Users\\2026156558\\repositorio\\Game-Jam_Trabalho\\My project (1)\\Assets\\scripts\\SceneManager.cs",
+              "ToolTip": "C:\\Users\\xavie\\Desktop\\Repositorios\\Game-Jam_Trabalho\\My project (1)\\Assets\\scripts\\SceneManager.cs",
               "RelativeToolTip": "Assets\\scripts\\SceneManager.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACMAAAAbAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-27T11:01:38.536Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-27T11:01:38.536Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 4,
               "Title": "clue.cs",
-              "DocumentMoniker": "C:\\Users\\2026156558\\repositorio\\Game-Jam_Trabalho\\My project (1)\\Assets\\scripts\\clue.cs",
+              "DocumentMoniker": "C:\\Users\\xavie\\Desktop\\Repositorios\\Game-Jam_Trabalho\\My project (1)\\Assets\\scripts\\clue.cs",
               "RelativeDocumentMoniker": "Assets\\scripts\\clue.cs",
-              "ToolTip": "C:\\Users\\2026156558\\repositorio\\Game-Jam_Trabalho\\My project (1)\\Assets\\scripts\\clue.cs",
+              "ToolTip": "C:\\Users\\xavie\\Desktop\\Repositorios\\Game-Jam_Trabalho\\My project (1)\\Assets\\scripts\\clue.cs",
               "RelativeToolTip": "Assets\\scripts\\clue.cs",
-              "ViewState": "AgIAABwAAAAAAAAAAAA1wFAAAAAeAAAAAAAAAA==",
+              "ViewState": "AgIAACsAAAAAAAAAAAAQwFsAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T11:30:42.89Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-25T11:30:42.89Z"
             }
           ]
         }

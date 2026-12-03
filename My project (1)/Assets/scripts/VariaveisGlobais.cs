@@ -1,28 +1,26 @@
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.ProBuilder.MeshOperations;
 
 public class VariaveisGlobais : MonoBehaviour
 {
-
     public bool readingVn = false;
-  
-    clue clue;
+
+    clue[] clues;
 
     private void Awake()
     {
-        clue = FindObjectOfType<clue>();
+        // TODOS os clues (antes só apanhava o primeiro)
+        clues = FindObjectsOfType<clue>();
     }
-
 
     public void StopHover()
     {
         readingVn = true;
-
-        clue.UpdateReadability(readingVn);
-
-
+        foreach (clue c in clues) c.UpdateReadability(true);
     }
 
-
+    public void ResumeHover()
+    {
+        readingVn = false;
+        foreach (clue c in clues) c.UpdateReadability(false);
+    }
 }

@@ -1,0 +1,14 @@
+{
+  "nos": [
+    { "id": "inicio", "personagem": "DANIEL", "texto": "Olá! Finalmente chegaste." },
+    { "personagem": "DANIEL", "texto": "Queres subir as escadas?",
+      "escolhas": [
+        { "texto": "Sim, vamos!", "proximo": "sim" },
+        { "texto": "Agora não.",  "proximo": "nao" },
+        { "texto": "Levar-me já ao nível 2", "mudarCena": "Nivel2" }
+      ]
+    },
+    { "id": "sim", "personagem": "DANIEL", "texto": "Boa! Segue-me.", "mudarCena": "Nivel2" },
+    { "id": "nao", "personagem": "DANIEL", "texto": "Está bem, volta quando estiveres pronto.", "proximo": "fim" }
+  ]
+}
