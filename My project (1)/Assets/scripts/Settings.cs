@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.UI;
@@ -9,6 +10,7 @@ public class Settings : MonoBehaviour
     public Slider masterSlider;
     public Slider musicSlider;
     public Slider sfxSlider;
+    public TextMeshProUGUI textSpeedLabel; // Texto dentro do botão (opcional)
 
     [Header("Audio Mixer")]
     public AudioMixer audioMixer;
@@ -16,29 +18,36 @@ public class Settings : MonoBehaviour
     public string musicParam = "MusicVolume";
     public string sfxParam = "SFXVolume";
 
-    private const string MasterPrefKey = "MasterVolumeValue";
-    private const string MusicPrefKey = "MusicVolumeValue";
-    private const string SfxPrefKey = "SFXVolumeValue";
+    public const string MasterPrefKey = "MasterVolumeValue";
+    public const string MusicPrefKey = "MusicVolumeValue";
+    public const string SfxPrefKey = "SFXVolumeValue";
+    public const string TextSpeedModeKey = "TextSpeedMode"; // 0=Lento, 1=Normal, 2=Rápido, 3=Instantâneo
+
+    private int currentSpeedMode = 1;
+    private readonly string[] speedNames = { "Lento", "Normal", "Rápido", "Instantâneo" };
 
     private void Start()
     {
         float savedMaster = PlayerPrefs.GetFloat(MasterPrefKey, 0.85f);
         float savedMusic = PlayerPrefs.GetFloat(MusicPrefKey, 0.75f);
         float savedSfx = PlayerPrefs.GetFloat(SfxPrefKey, 0.75f);
+        currentSpeedMode = PlayerPrefs.GetInt(TextSpeedModeKey, 1);
 
-        SetupSlider(masterSlider, savedMaster, SetMasterVolume);
-        SetupSlider(musicSlider, savedMusic, SetMusicVolume);
-        SetupSlider(sfxSlider, savedSfx, SetSFXVolume);
+        SetupVolumeSlider(masterSlider, savedMaster, SetMasterVolume);
+        SetupVolumeSlider(musicSlider, savedMusic, SetMusicVolume);
+        SetupVolumeSlider(sfxSlider, savedSfx, SetSFXVolume);
 
         ApplyVolume(masterParam, savedMaster);
         ApplyVolume(musicParam, savedMusic);
         ApplyVolume(sfxParam, savedSfx);
 
+        UpdateSpeedLabel();
+
         if (settingsPanel != null)
             settingsPanel.SetActive(false);
     }
 
-    private void SetupSlider(Slider slider, float initialValue, UnityEngine.Events.UnityAction<float> callback)
+    private void SetupVolumeSlider(Slider slider, float initialValue, UnityEngine.Events.UnityAction<float> callback)
     {
         if (slider == null) return;
         slider.minValue = 0.0001f;
@@ -57,6 +66,20 @@ public class Settings : MonoBehaviour
     {
         if (settingsPanel != null)
             settingsPanel.SetActive(false);
+    }
+
+    // Liga este método ao On Click () do botão de velocidade de texto
+    public void CycleTextSpeed()
+    {
+        currentSpeedMode = (currentSpeedMode + 1) % speedNames.Length;
+        PlayerPrefs.SetInt(TextSpeedModeKey, currentSpeedMode);
+        UpdateSpeedLabel();
+    }
+
+    private void UpdateSpeedLabel()
+    {
+        if (textSpeedLabel != null)
+            textSpeedLabel.text = $"Velocidade: {speedNames[currentSpeedMode]}";
     }
 
     public void SetMasterVolume(float value)

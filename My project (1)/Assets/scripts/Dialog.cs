@@ -251,12 +251,28 @@ public class Dialog : MonoBehaviour
     }
 
     private IEnumerator Escrever(string texto)
-    {
+    {   
         aEscrever = true;
         if (textoFala == null) { aEscrever = false; yield break; }
         textoFala.text = texto;
 
-        if (caracteresPorSegundo > 0f)
+        int velocidadeModo = PlayerPrefs.GetInt("TextSpeedMode", 1);
+
+        if (velocidadeModo == 3)
+        {
+            TerminarEscrita();
+            yield break;
+        }
+
+        float cps = velocidadeModo switch
+        {
+            0 => 18f, // Lento
+            1 => caracteresPorSegundo > 0f ? caracteresPorSegundo : 40f, // Normal
+            2 => 90f, // Rápido
+            _ => 40f
+        };
+
+        if (cps > 0f)
         {
             textoFala.maxVisibleCharacters = 0;
             textoFala.ForceMeshUpdate();
@@ -264,11 +280,12 @@ public class Dialog : MonoBehaviour
             float t = 0f;
             while (textoFala.maxVisibleCharacters < total)
             {
-                t += Time.unscaledDeltaTime * caracteresPorSegundo;
+                t += Time.unscaledDeltaTime * cps;
                 textoFala.maxVisibleCharacters = Mathf.Min(total, (int)t);
                 yield return null;
             }
         }
+
         TerminarEscrita();
     }
 
