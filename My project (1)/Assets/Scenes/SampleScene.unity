@@ -655,6 +655,17 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 411165317}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &469381385 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3929654399048024095, guid: 904ff59e7ba94cb46b2828394af555a9, type: 3}
+  m_PrefabInstance: {fileID: 5076374596268797837}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &492709600
 GameObject:
   m_ObjectHideFlags: 0
@@ -1065,7 +1076,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3029ce5344869cb489254f1f642320ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  dialogoJson: {fileID: 0}
+  dialogoJson: {fileID: 4900000, guid: b80f1b4bc3dfca34786bc06d085580db, type: 3}
+  spritesDoObjeto:
+  - chave: ana
+    sprite: {fileID: 21300000, guid: a833c521016216b46a335e91cad5750b, type: 3}
 --- !u!114 &1162710242
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1970,6 +1984,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   dialogoJson: {fileID: 4900000, guid: e3d9391f4dd22bc479f02201ccc39825, type: 3}
+  spritesDoObjeto: []
 --- !u!4 &1499038543
 Transform:
   m_ObjectHideFlags: 0
@@ -2138,6 +2153,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1537096846 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 213888243186242648, guid: 904ff59e7ba94cb46b2828394af555a9, type: 3}
+  m_PrefabInstance: {fileID: 5076374596268797837}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1946465219
 GameObject:
   m_ObjectHideFlags: 0
@@ -2377,7 +2403,26 @@ MonoBehaviour:
   DialogoCanvas: {fileID: 1513465855229271215}
   escolhasContainer: {fileID: 1342934405}
   botaoEscolhaPrefab: {fileID: 5912501524775867136, guid: 637709bb99fac52499b14e12ae7cb1f1, type: 3}
+  imagemCentro: {fileID: 1979684253}
+  imagemEsquerda: {fileID: 1537096846}
+  imagemDireita: {fileID: 469381385}
+  spritesDisponiveis:
+  - chave: daniel
+    sprite: {fileID: 21300000, guid: 2f555905fa5f3d64d9704c3fc93eb9d6, type: 3}
+  - chave: ana
+    sprite: {fileID: 21300000, guid: a833c521016216b46a335e91cad5750b, type: 3}
   caracteresPorSegundo: 40
+--- !u!114 &1979684253 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3133913742555784923, guid: 904ff59e7ba94cb46b2828394af555a9, type: 3}
+  m_PrefabInstance: {fileID: 5076374596268797837}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2030462667
 GameObject:
   m_ObjectHideFlags: 0
@@ -2501,7 +2546,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3029ce5344869cb489254f1f642320ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  dialogoJson: {fileID: 0}
+  dialogoJson: {fileID: 4900000, guid: 8b1b897684499514383b615dc1717964, type: 3}
+  spritesDoObjeto:
+  - chave: daniel
+    sprite: {fileID: 21300000, guid: 2f555905fa5f3d64d9704c3fc93eb9d6, type: 3}
+  - chave: ana
+    sprite: {fileID: 21300000, guid: a833c521016216b46a335e91cad5750b, type: 3}
 --- !u!114 &2030462673
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2845,6 +2895,10 @@ PrefabInstance:
     - target: {fileID: 7958355031313133408, guid: 904ff59e7ba94cb46b2828394af555a9, type: 3}
       propertyPath: m_Spacing
       value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 8675787457484422696, guid: 904ff59e7ba94cb46b2828394af555a9, type: 3}
+      propertyPath: m_Name
+      value: Personagem Spryte meio
       objectReference: {fileID: 0}
     - target: {fileID: 8910281175247960660, guid: 904ff59e7ba94cb46b2828394af555a9, type: 3}
       propertyPath: m_AnchoredPosition.x

@@ -1,9 +1,19 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class clue : MonoBehaviour
 {
-    [Header("Di·logo deste objeto")]
+    [Serializable]
+    public struct SpriteObjeto
+    {
+        public string chave;   // ex: "esq", "dir", "npc", "daniel"
+        public Sprite sprite;  // sprite usado por ESTE objeto
+    }
+
+    [Header("Di√°logo deste objeto")]
     [SerializeField] private TextAsset dialogoJson;   // arrasta aqui o .json
+    [SerializeField] private List<SpriteObjeto> spritesDoObjeto = new List<SpriteObjeto>();
 
     bool isHovering = false;
     bool reading = false;
@@ -15,10 +25,7 @@ public class clue : MonoBehaviour
     private void Awake()
     {
         outline = GetComponent<Outline>();
-
-        // O PauseMenu est· no objeto do EventSystem, n„o neste objeto -> tem de ser FindObjectOfType
         pauseMenu = FindObjectOfType<PauseMenu>();
-
         dialog = FindObjectOfType<Dialog>();
     }
 
@@ -27,7 +34,7 @@ public class clue : MonoBehaviour
 
     void Update()
     {
-        if (Dialog.EmDialogo) return; // enquanto fala, n„o reage a cliques
+        if (Dialog.EmDialogo) return;
 
         if (isHovering && Input.GetMouseButtonDown(0))
         {
@@ -70,15 +77,30 @@ public class clue : MonoBehaviour
         SetOutline(false);
         isHovering = false;
 
-        dialog.IniciarDialogo(dialogoJson);
+        if (dialog == null) return;
+
+        Dictionary<string, Sprite> mapaLocal = null;
+        if (spritesDoObjeto != null && spritesDoObjeto.Count > 0)
+        {
+            mapaLocal = new Dictionary<string, Sprite>(StringComparer.OrdinalIgnoreCase);
+            foreach (var item in spritesDoObjeto)
+            {
+                if (!string.IsNullOrWhiteSpace(item.chave) && item.sprite != null)
+                {
+                    mapaLocal[item.chave.Trim()] = item.sprite;
+                }
+            }
+        }
+
+        dialog.IniciarDialogo(dialogoJson, mapaLocal);
     }
 
     private void DialogoTerminou()
     {
-        reading = false; // volta a poder ser interagido
+        reading = false;
     }
 
-    public void UpdateReadability(bool readable) // chamado pelo VariaveisGlobais
+    public void UpdateReadability(bool readable)
     {
         reading = readable;
     }

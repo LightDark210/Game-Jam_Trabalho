@@ -1,0 +1,17 @@
+{
+  "nos": [
+    {
+      "id": "inicio",
+      "personagem": "DANIEL",
+      "texto": "Estou sozinho aqui ao meio.",
+      "sprite": "daniel"
+    },
+    {
+      "personagem": "ANA",
+      "texto": "Agora estamos os dois a falar!",
+      "spriteEsquerda": "daniel",
+      "spriteDireita": "ana",
+      "proximo": "fim"
+    }
+  ]
+}

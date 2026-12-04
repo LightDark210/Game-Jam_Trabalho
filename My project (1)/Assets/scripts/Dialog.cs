@@ -4,35 +4,49 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using UnitySceneManager = UnityEngine.SceneManagement.SceneManager; 
+using UnitySceneManager = UnityEngine.SceneManagement.SceneManager;
 
 public class Dialog : MonoBehaviour
 {
+    [Serializable]
+    public struct SpriteMapeado
+    {
+        public string chave;   // ex: "daniel", "ana", "esq", "dir"
+        public Sprite sprite;  // arrasta o Sprite aqui no Inspector
+    }
 
     public static bool EmDialogo { get; private set; }
 
-
     public static event Action AoTerminar;
-
 
     [SerializeField] private GameObject textBoxFala;
     [SerializeField] private GameObject TextBoxNomePersonagem;
     [SerializeField] private Canvas DialogoCanvas;
 
-    // ---- Campos novos (para as escolhas) ----
+    // ---- Campos para as escolhas ----
     [Header("Escolhas")]
-    [SerializeField] private Transform escolhasContainer; 
-    [SerializeField] private Button botaoEscolhaPrefab;   
+    [SerializeField] private Transform escolhasContainer;
+    [SerializeField] private Button botaoEscolhaPrefab;
 
-    [Header("OpÁıes")]
-    [SerializeField] private float caracteresPorSegundo = 40f; 
+    // ---- Campos para os sprites ----
+    [Header("Sprites (Centro / Esquerda / Direita)")]
+    [SerializeField] private Image imagemCentro;
+    [SerializeField] private Image imagemEsquerda;
+    [SerializeField] private Image imagemDireita;
+    [SerializeField] private List<SpriteMapeado> spritesDisponiveis = new List<SpriteMapeado>();
+
+    [Header("Op√ß√µes")]
+    [SerializeField] private float caracteresPorSegundo = 40f;
 
     private VariaveisGlobais variaveisGlobais;
     private TMP_Text textoFala;
     private TMP_Text textoNome;
 
     private readonly Dictionary<string, int> indicePorId = new Dictionary<string, int>();
+    private readonly Dictionary<string, Sprite> dicionarioSprites = new Dictionary<string, Sprite>(StringComparer.OrdinalIgnoreCase);
     private readonly List<GameObject> botoesCriados = new List<GameObject>();
+
+    private Dictionary<string, Sprite> spritesLocaisAtuais;
     private DialogoNo[] nos;
     private DialogoNo noAtual;
     private int indiceAtual;
@@ -45,12 +59,15 @@ public class Dialog : MonoBehaviour
     {
         EmDialogo = false;
 
+        ConstruirDicionarioSprites();
+
         textoFala = ProcurarTexto(textBoxFala) ?? EncontrarPorNome("fala", "dialogotext", "textbox");
         textoNome = ProcurarTexto(TextBoxNomePersonagem) ?? EncontrarPorNome("personagem", "label", "nome");
 
-        if (textoFala == null) Debug.LogError("Dialog: n„o encontrei o TextMeshPro da FALA. Arrasta o objeto certo para 'Text Box Fala'.", this);
-        if (textoNome == null) Debug.LogError("Dialog: n„o encontrei o TextMeshPro do NOME. Arrasta o objeto certo para 'Text Box Nome Personagem'.", this);
+        if (textoFala == null) Debug.LogError("Dialog: n√£o encontrei o TextMeshPro da FALA. Arrasta o objeto certo para 'Text Box Fala'.", this);
+        if (textoNome == null) Debug.LogError("Dialog: n√£o encontrei o TextMeshPro do NOME. Arrasta o objeto certo para 'Text Box Nome Personagem'.", this);
 
+        EsconderTodosSprites();
         if (DialogoCanvas != null) DialogoCanvas.enabled = false;
         variaveisGlobais = FindObjectOfType<VariaveisGlobais>();
 
@@ -60,6 +77,90 @@ public class Dialog : MonoBehaviour
             escolhasContainer.gameObject.SetActive(false);
         }
         if (botaoEscolhaPrefab != null) botaoEscolhaPrefab.gameObject.SetActive(false);
+    }
+
+    private void ConstruirDicionarioSprites()
+    {
+        dicionarioSprites.Clear();
+        foreach (var item in spritesDisponiveis)
+        {
+            if (!string.IsNullOrWhiteSpace(item.chave) && item.sprite != null)
+            {
+                dicionarioSprites[item.chave.Trim()] = item.sprite;
+            }
+        }
+    }
+
+    private Sprite ObterSprite(string chave)
+    {
+        if (string.IsNullOrWhiteSpace(chave)) return null;
+
+        string k = chave.Trim();
+
+        if (spritesLocaisAtuais != null && spritesLocaisAtuais.TryGetValue(k, out Sprite localSprite) && localSprite != null)
+            return localSprite;
+
+        if (dicionarioSprites.TryGetValue(k, out Sprite globalSprite) && globalSprite != null)
+            return globalSprite;
+
+        Debug.LogWarning($"Dialog: sprite '{chave}' n√£o encontrado nos sprites do objeto nem na lista global do Dialog.", this);
+        return null;
+    }
+
+    private void AtualizarSpritesNo(DialogoNo no)
+    {
+        if (no == null)
+        {
+            EsconderTodosSprites();
+            return;
+        }
+
+        bool temEsquerda = !string.IsNullOrWhiteSpace(no.spriteEsquerda);
+        bool temDireita = !string.IsNullOrWhiteSpace(no.spriteDireita);
+
+        // Modo 1 ou 2 sprites nos lados
+        if (temEsquerda || temDireita)
+        {
+            ConfigurarImagem(imagemCentro, null);
+            ConfigurarImagem(imagemEsquerda, temEsquerda ? ObterSprite(no.spriteEsquerda) : null);
+            ConfigurarImagem(imagemDireita, temDireita ? ObterSprite(no.spriteDireita) : null);
+            return;
+        }
+
+        // Modo 1 sprite ao centro
+        if (!string.IsNullOrWhiteSpace(no.sprite))
+        {
+            ConfigurarImagem(imagemEsquerda, null);
+            ConfigurarImagem(imagemDireita, null);
+            ConfigurarImagem(imagemCentro, ObterSprite(no.sprite));
+            return;
+        }
+
+        // Nenhum sprite indicado neste n√≥
+        EsconderTodosSprites();
+    }
+
+    private void ConfigurarImagem(Image img, Sprite spr)
+    {
+        if (img == null) return;
+
+        if (spr != null)
+        {
+            img.sprite = spr;
+            img.gameObject.SetActive(true);
+        }
+        else
+        {
+            img.sprite = null;
+            img.gameObject.SetActive(false);
+        }
+    }
+
+    private void EsconderTodosSprites()
+    {
+        ConfigurarImagem(imagemCentro, null);
+        ConfigurarImagem(imagemEsquerda, null);
+        ConfigurarImagem(imagemDireita, null);
     }
 
     private TMP_Text ProcurarTexto(GameObject go)
@@ -88,30 +189,38 @@ public class Dialog : MonoBehaviour
                         Input.GetKeyDown(KeyCode.Return);
         if (!carregou) return;
 
-        if (aEscrever) { TerminarEscrita(); return; }   
-        if (TemEscolhas(noAtual)) return;                
+        if (aEscrever) { TerminarEscrita(); return; }
+        if (TemEscolhas(noAtual)) return;
         Avancar();
     }
 
     public void IniciarDialogo(TextAsset json)
     {
+        IniciarDialogo(json, null);
+    }
+
+    public void IniciarDialogo(TextAsset json, Dictionary<string, Sprite> spritesLocais)
+    {
         if (EmDialogo || Time.frameCount == frameFim) return;
 
         if (json == null)
         {
-            Debug.LogError("Dialog: este objeto n„o tem nenhum JSON atribuÌdo.");
+            Debug.LogError("Dialog: este objeto n√£o tem nenhum JSON atribu√≠do.");
             return;
         }
         if (DialogoCanvas == null || textoFala == null || textoNome == null)
         {
-            Debug.LogError("Dialog: faltam referÍncias no Inspector (Canvas / textos).", this);
+            Debug.LogError("Dialog: faltam refer√™ncias no Inspector (Canvas / textos).", this);
             return;
         }
+
+        ConstruirDicionarioSprites();
+        spritesLocaisAtuais = spritesLocais;
 
         DialogoDados dados = JsonUtility.FromJson<DialogoDados>(json.text);
         if (dados == null || dados.nos == null || dados.nos.Length == 0)
         {
-            Debug.LogError("Dialog: JSON inv·lido ou vazio -> " + json.name);
+            Debug.LogError("Dialog: JSON inv√°lido ou vazio -> " + json.name);
             return;
         }
 
@@ -134,6 +243,7 @@ public class Dialog : MonoBehaviour
         noAtual = nos[indice];
 
         if (textoNome != null) textoNome.text = noAtual.personagem ?? "";
+        AtualizarSpritesNo(noAtual);
         LimparEscolhas();
 
         if (escrita != null) StopCoroutine(escrita);
@@ -188,7 +298,7 @@ public class Dialog : MonoBehaviour
         if (!string.IsNullOrEmpty(proximo))
         {
             if (indicePorId.TryGetValue(proximo, out int i)) { MostrarNo(i); return; }
-            Debug.LogError("Dialog: o id '" + proximo + "' n„o existe no JSON.");
+            Debug.LogError("Dialog: o id '" + proximo + "' n√£o existe no JSON.");
             Fechar();
             return;
         }
@@ -212,7 +322,7 @@ public class Dialog : MonoBehaviour
 
         foreach (var e in escolhas)
         {
-            var escolha = e; 
+            var escolha = e;
             Button b = Instantiate(botaoEscolhaPrefab, escolhasContainer);
             b.gameObject.SetActive(true);
             botoesCriados.Add(b.gameObject);
@@ -254,7 +364,9 @@ public class Dialog : MonoBehaviour
     {
         if (escrita != null) { StopCoroutine(escrita); escrita = null; }
         aEscrever = false;
+        spritesLocaisAtuais = null;
         LimparEscolhas();
+        EsconderTodosSprites();
         if (DialogoCanvas != null) DialogoCanvas.enabled = false;
         EmDialogo = false;
         frameFim = Time.frameCount;

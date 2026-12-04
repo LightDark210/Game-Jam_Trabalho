@@ -1,23 +1,26 @@
 using System;
 
-// Estrutura do JSON. Os nomes dos campos têm de ser iguais aos do ficheiro .json
+// Estrutura do JSON. Os nomes dos campos tï¿½m de ser iguais aos do ficheiro .json
 [Serializable]
 public class DialogoEscolha
 {
-    public string texto;      // texto do botão
-    public string proximo;    // id do próximo nó ("fim" = termina)
+    public string texto;      // texto do botï¿½o
+    public string proximo;    // id do prï¿½ximo nï¿½ ("fim" = termina)
     public string mudarCena;  // (opcional) nome da cena a carregar ao escolher
 }
 
 [Serializable]
 public class DialogoNo
 {
-    public string id;         // identificador (só preciso se for referenciado por "proximo")
+    public string id;         // identificador (sï¿½ preciso se for referenciado por "proximo")
     public string personagem; // nome mostrado na caixa do nome
     public string texto;      // fala
-    public string proximo;    // vazio = nó seguinte da lista | "fim" = termina | id = salta para esse nó
-    public string mudarCena;  // (opcional) cena a carregar depois de o jogador clicar neste nó
-    public DialogoEscolha[] escolhas; // (opcional) se existir, mostra botões
+    public string proximo;    // vazio = nï¿½ seguinte da lista | "fim" = termina | id = salta para esse nï¿½
+    public string mudarCena;  // (opcional) cena a carregar depois de o jogador clicar neste nï¿½
+    public DialogoEscolha[] escolhas; // (opcional) se existir, mostra botï¿½es
+    public string sprite;          // sprite ao centro (ex: "daniel")
+    public string spriteEsquerda;  // sprite Ã  esquerda (ex: "daniel")
+    public string spriteDireita;    // sprite Ã  direita (ex: "rem")
 }
 
 [Serializable]
