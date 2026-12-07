@@ -1,0 +1,86 @@
+{
+  "nos": [
+    {
+      "id": "inicio",
+      "personagem": "Anastasija",
+      "texto": "What was that?",
+      "sprite": "anastasija"
+    },
+    {
+      "personagem": "Anastasija",
+      "texto": "(That sounded like it came from the main hall.)",
+      "sprite": "anastasija"
+    },
+    {
+      "personagem": "Narrador",
+      "texto": "Anastasija leaves her room and approaches the staircase.",
+      "sprite": ""
+    },
+    {
+      "personagem": "Anastasija",
+      "texto": "...Oh, no.",
+      "sprite": "anastasija"
+    },
+    {
+      "personagem": "Anastasija",
+      "texto": "Daniel?",
+      "sprite": "anastasija"
+    },
+    {
+      "personagem": "Narrador",
+      "texto": "Daniel's body lies at the bottom of the staircase, a knife wound in his back.",
+      "sprite": ""
+    },
+    {
+      "personagem": "Dante",
+      "texto": "Good heavens! What happened here?!",
+      "sprite": "dante"
+    },
+    {
+      "personagem": "Fumo",
+      "texto": "Everyone, please remain calm!",
+      "sprite": "fumo"
+    },
+    {
+      "personagem": "Suno",
+      "texto": "Is... is he dead?",
+      "sprite": "suno"
+    },
+    {
+      "personagem": "Vesperta",
+      "texto": "Oh my... This is horrible.",
+      "sprite": "vesperta"
+    },
+    {
+      "personagem": "Anastasija",
+      "texto": "Nobody move.",
+      "sprite": "anastasija"
+    },
+    {
+      "personagem": "Anastasija",
+      "texto": "Daniel D'Serusem is dead. Until I figure out what happened, nobody leaves this mansion.",
+      "sprite": "anastasija"
+    },
+    {
+      "personagem": "Fumo",
+      "texto": "You're suggesting one of us did this?",
+      "sprite": "fumo"
+    },
+    {
+      "personagem": "Anastasija",
+      "texto": "I'm suggesting that someone in this house knows more than they're willing to admit.",
+      "sprite": "anastasija"
+    },
+    {
+      "personagem": "Anastasija",
+      "texto": "(Eight rooms. Seven possible pieces of evidence in each.)",
+      "sprite": "anastasija"
+    },
+    {
+      "personagem": "Anastasija",
+      "texto": "(Somewhere in this mansion is the answer.)",
+      "sprite": "anastasija",
+      "mudarCena": "Scene4"
+    }
+  ]
+}

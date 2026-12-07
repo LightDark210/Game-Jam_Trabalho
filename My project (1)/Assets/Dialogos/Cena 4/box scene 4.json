@@ -1,0 +1,16 @@
+{
+  "nos": [
+    {
+      "id": "inicio",
+      "personagem": "Anastasija",
+      "texto": "(Wooden boxes stacked along the wall. Definitely not cardboard, and definitely not hiding any stealth operatives.)",
+      "sprite": "anastasija"
+    },
+    {
+      "personagem": "Anastasija",
+      "texto": "(Everything inside is completely jumbled together. Looks like I'll have to sort through this mess.)",
+      "sprite": "anastasija",
+      "proximo": "fim"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "nos": [
+    {
+      "id": "inicio",
+      "personagem": "Gin",
+      "texto": "You're the detective, aren't you?",
+      "sprite": "gin"
+    },
+    {
+      "personagem": "Anastasija",
+      "texto": "Word travels quickly around here.",
+      "sprite": "anastasija"
+    },
+    {
+      "personagem": "Gin",
+      "texto": "Hard not to notice someone looking for trouble at a party.",
+      "sprite": "gin"
+    },
+    {
+      "personagem": "Anastasija",
+      "texto": "Looking for trouble? I'm simply doing my job.",
+      "sprite": "anastasija"
+    },
+    {
+      "personagem": "Gin",
+      "texto": "Then perhaps you should start by looking at the host.",
+      "sprite": "gin"
+    },
+    {
+      "personagem": "Anastasija",
+      "texto": "Daniel?",
+      "sprite": "anastasija"
+    },
+    {
+      "personagem": "Gin",
+      "texto": "He's my biggest client. Unfortunately, that doesn't make him a good person.",
+      "sprite": "gin"
+    },
+    {
+      "personagem": "Anastasija",
+      "texto": "Care to elaborate?",
+      "sprite": "anastasija"
+    },
+    {
+      "personagem": "Gin",
+      "texto": "His business practices are disgusting. His investments have consequences that people like him never have to face.",
+      "sprite": "gin"
+    },
+    {
+      "personagem": "Whiskey",
+      "texto": "She forgot to mention that he's an insufferable bastard.",
+      "sprite": "whiskey"
+    },
+    {
+      "personagem": "Gin",
+      "texto": "Oh, wonderful. The bartender has decided to join us.",
+      "sprite": "gin"
+    },
+    {
+      "personagem": "Whiskey",
+      "texto": "Hard not to when someone starts talking about our dear host.",
+      "sprite": "whiskey"
+    },
+    {
+      "personagem": "Anastasija",
+      "texto": "And you are?",
+      "sprite": "anastasija"
+    },
+    {
+      "personagem": "Whiskey",
+      "texto": "Whiskey. Bartender, occasional chauffeur, and apparently everyone's favourite person to complain to.",
+      "sprite": "whiskey"
+    },
+    {
+      "personagem": "Anastasija",
+      "texto": "You don't seem particularly fond of Daniel either.",
+      "sprite": "anastasija"
+    },
+    {
+      "personagem": "Whiskey",
+      "texto": "Let's just say the man has a talent for making people feel small.",
+      "sprite": "whiskey"
+    },
+    {
+      "personagem": "Gin",
+      "texto": "That's putting it mildly.",
+      "sprite": "gin"
+    },
+    {
+      "personagem": "Whiskey",
+      "texto": "Anyway, detective, enjoy your evening. Something tells me you'll have plenty to investigate soon.",
+      "sprite": "whiskey"
+    },
+    {
+      "personagem": "Anastasija",
+      "texto": "(Two people, both with reasons to despise Daniel. Interesting.)",
+      "sprite": "anastasija",
+      "mudarCena": "Scene3"
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnitySceneManager = UnityEngine.SceneManagement.SceneManager;
 
 public class clue : MonoBehaviour
 {
@@ -18,22 +20,51 @@ public class clue : MonoBehaviour
     [Header("Som ao clicar")]
     [SerializeField] private AudioSource sfxClique;   // arrasta aqui o objeto "SFX" (serve de molde: clip, volume, mixer)
 
+    [Header("Mudança de cena")]
+    [SerializeField] private int totalDeObjetos = 3;
+    [SerializeField] private string cenaSeguinte = "Scene5";
+
+    // Partilhado por todos os objetos clue
+    static int objetosInteragidos = 0;
+
     bool isHovering = false;
     bool reading = false;
+    bool jaInteragido = false;
+    bool aguardaFimDialogo = false;
 
     Outline outline;
     PauseMenu pauseMenu;
     Dialog dialog;
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetStatics()
+    {
+        objetosInteragidos = 0;
+    }
+
     private void Awake()
     {
         outline = GetComponent<Outline>();
-        pauseMenu = FindObjectOfType<PauseMenu>();
-        dialog = FindObjectOfType<Dialog>();
+        pauseMenu = FindFirstObjectByType<PauseMenu>();
+        dialog = FindFirstObjectByType<Dialog>();
     }
 
-    private void OnEnable() { Dialog.AoTerminar += DialogoTerminou; }
-    private void OnDisable() { Dialog.AoTerminar -= DialogoTerminou; }
+    private void OnEnable()
+    {
+        Dialog.AoTerminar += DialogoTerminou;
+        UnitySceneManager.sceneLoaded += AoCarregarCena;
+    }
+
+    private void OnDisable()
+    {
+        Dialog.AoTerminar -= DialogoTerminou;
+        UnitySceneManager.sceneLoaded -= AoCarregarCena;
+    }
+
+    private void AoCarregarCena(Scene cena, LoadSceneMode modo)
+    {
+        objetosInteragidos = 0;
+    }
 
     void Update()
     {
@@ -109,6 +140,14 @@ public class clue : MonoBehaviour
         try
         {
             dialog.IniciarDialogo(dialogoJson, mapaLocal);
+
+            // Regista a interação (só conta uma vez por objeto)
+            if (!jaInteragido)
+            {
+                jaInteragido = true;
+                objetosInteragidos++;
+            }
+            aguardaFimDialogo = true;
         }
         catch (Exception e)
         {
@@ -142,6 +181,16 @@ public class clue : MonoBehaviour
     private void DialogoTerminou()
     {
         reading = false;
+
+        // Só o objeto cujo diálogo acabou de terminar reage
+        if (!aguardaFimDialogo) return;
+        aguardaFimDialogo = false;
+
+        // Se já interagiu com todos, muda de cena
+        if (objetosInteragidos >= totalDeObjetos)
+        {
+            UnitySceneManager.LoadScene(cenaSeguinte);
+        }
     }
 
     public void UpdateReadability(bool readable)

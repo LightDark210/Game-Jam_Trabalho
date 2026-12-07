@@ -9,6 +9,21 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: 73a219a0f0369ed45ad909780bd33880
   - enabled: 1
+    path: Assets/Scenes/Scene 1.unity
+    guid: f1b756a336663c44ab6d760bd41c39b0
+  - enabled: 1
+    path: Assets/Scenes/Scene2.unity
+    guid: 69b3f5962d7207f418f583b212423bf0
+  - enabled: 1
+    path: Assets/Scenes/Scene3.unity
+    guid: 5a1884c7391f0e34cb32b34ee8d04622
+  - enabled: 1
+    path: Assets/Scenes/Scene4.unity
+    guid: c05d65e61bbb1df42bcd20b00be69d55
+  - enabled: 1
+    path: Assets/Scenes/Scene5.unity
+    guid: 645f99bda64316e43af364771bfce7c7
+  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   m_configObjects:

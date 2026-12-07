@@ -1,0 +1,21 @@
+{
+  "nos": [
+    {
+      "id": "inicio",
+      "personagem": "Anastasija",
+      "texto": "(Let's take a closer look at this sofa.)",
+      "sprite": "anastasija"
+    },
+    {
+      "personagem": "Anastasija",
+      "texto": "(The fabric on the side is torn... There are fresh scratch marks here.)",
+      "sprite": "anastasija"
+    },
+    {
+      "personagem": "Anastasija",
+      "texto": "(This doesn't look like normal wear and tear. Someone—or something—dug into it recently.)",
+      "sprite": "anastasija",
+      "proximo": "fim"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "nos": [
+    {
+      "id": "inicio",
+      "personagem": "Anastasija",
+      "texto": "(This painting is hanging crooked on the wall.)",
+      "sprite": "anastasija"
+    },
+    {
+      "personagem": "Anastasija",
+      "texto": "(Someone knocked it off balance recently—or was trying to hide something behind it.)",
+      "sprite": "anastasija"
+    },
+    {
+      "personagem": "Anastasija",
+      "texto": "(Let's straighten it out and see what's going on.)",
+      "sprite": "anastasija",
+      "proximo": "fim"
+    }
+  ]
+}

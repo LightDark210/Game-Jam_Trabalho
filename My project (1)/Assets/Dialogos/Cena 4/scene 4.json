@@ -1,0 +1,65 @@
+{
+  "nos": [
+    {
+      "id": "inicio",
+      "personagem": "Anastasija",
+      "texto": "I want everyone gathered here. We need to establish where everyone was when Daniel died.",
+      "sprite": "anastasija"
+    },
+    {
+      "personagem": "Dante",
+      "texto": "I was in the kitchen. I was preparing the food for tomorrow.",
+      "sprite": "dante"
+    },
+    {
+      "personagem": "Fumo",
+      "texto": "I was attending to the guests and making sure everything was in order.",
+      "sprite": "fumo"
+    },
+    {
+      "personagem": "Suno",
+      "texto": "I was outside, tending to the garden.",
+      "sprite": "suno"
+    },
+    {
+      "personagem": "Vesperta",
+      "texto": "I was in my room. I didn't hear anything until everyone started shouting.",
+      "sprite": "vesperta"
+    },
+    {
+      "personagem": "Anastasija",
+      "texto": "And what about Gin and Whiskey?",
+      "sprite": "anastasija"
+    },
+    {
+      "personagem": "Gin",
+      "texto": "I was in the bar. Whiskey was with me earlier, but I cannot speak for him after that.",
+      "sprite": "gin"
+    },
+    {
+      "personagem": "Anastasija",
+      "texto": "I see. I'll need to speak with everyone individually.",
+      "sprite": "anastasija"
+    },
+    {
+      "personagem": "Vesperta",
+      "texto": "Well, detective, I hope you find whoever did this.",
+      "sprite": "vesperta"
+    },
+    {
+      "personagem": "Anastasija",
+      "texto": "(Everyone has an alibi. Everyone has something to hide.)",
+      "sprite": "anastasija"
+    },
+    {
+      "personagem": "Anastasija",
+      "texto": "(Time to see what this mansion has to offer.)",
+      "sprite": "anastasija"
+    },
+    {
+      "personagem": "Anastasija",
+      "texto": "It's time to begin the investigation.",
+      "sprite": "anastasija"
+    }
+  ]
+}

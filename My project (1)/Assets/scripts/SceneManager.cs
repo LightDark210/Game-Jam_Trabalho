@@ -1,43 +1,29 @@
 using UnityEngine;
-using UnityEditor;
-using UnityEditor.SceneManagement;
 
 public class SceneManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     public void NewGame()
     {
-        EditorSceneManager.LoadSceneAsync("SampleScene");
+        UnityEngine.SceneManagement.SceneManager.LoadSceneAsync("Scene 1");
     }
 
     public void LoadGame()
     {
-        EditorSceneManager.LoadSceneAsync("SampleScene");
+        UnityEngine.SceneManagement.SceneManager.LoadSceneAsync("Scene 1");
     }
 
     public void MainMenu()
     {
-        EditorSceneManager.LoadSceneAsync("MainMenu");
+        UnityEngine.SceneManagement.SceneManager.LoadSceneAsync("MainMenu");
+    }
+
+    public void EndOfDemo()
+    {
+        UnityEngine.SceneManagement.SceneManager.LoadSceneAsync("Scene5");
     }
 
     public void Exit()
     {
         Application.Quit();
-
-
-
     }
-
-
 }

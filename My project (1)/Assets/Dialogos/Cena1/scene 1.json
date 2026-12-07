@@ -1,0 +1,51 @@
+{
+  "nos": [
+    {
+      "id": "inicio",
+      "personagem": "Anastasija",
+      "texto": "(Another wealthy family, another extravagant party.)",
+      "sprite": "anastasija"
+    },
+    {
+      "personagem": "Anastasija",
+      "texto": "I was hired to investigate rumours of a murderer targeting the guests of the Serusem family's annual ball.)",
+      "sprite": "anastasija"
+    },
+    {
+      "personagem": "Anastasija",
+      "texto": "(I suppose tonight will be interesting.)",
+      "sprite": "anastasija"
+    },
+    {
+      "personagem": "Daniel",
+      "texto": "Ah, you must be the detective I've heard so much about.",
+      "sprite": "daniel"
+    },
+    {
+      "personagem": "Anastasija",
+      "texto": "Anastasija. And you must be Daniel D'Serusem.",
+      "sprite": "anastasija"
+    },
+    {
+      "personagem": "Daniel",
+      "texto": "The owner of this wonderful establishment, yes. I hope you'll enjoy your stay.",
+      "sprite": "daniel"
+    },
+    {
+      "personagem": "Anastasija",
+      "texto": "I wasn't exactly invited here for the hospitality.",
+      "sprite": "anastasija"
+    },
+    {
+      "personagem": "Daniel",
+      "texto": "Of course. Well, do try not to let your work ruin the evening.",
+      "sprite": "daniel"
+    },
+    {
+      "personagem": "Anastasija",
+      "texto": "Charming. I can already tell this will be a long night.)",
+      "sprite": "anastasija",
+      "mudarCena": "Scene2"
+    }
+  ]
+}
