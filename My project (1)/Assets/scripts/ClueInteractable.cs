@@ -38,10 +38,10 @@ public class ClueInteractable : MonoBehaviour
         // Se NÃO tiver minigame, dá a pista imediatamente
         RegistrarPista();
 
-        if (sistemaDialogo != null && dialogoJson != null)
+        /*if (sistemaDialogo != null && dialogoJson != null)
         {
             sistemaDialogo.IniciarDialogo(dialogoJson);
-        }
+        }   --> demasiado rápido, mais rápido que o Clue.cs */
     }
 
     public void RegistrarPista()

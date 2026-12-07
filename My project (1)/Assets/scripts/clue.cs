@@ -15,6 +15,9 @@ public class clue : MonoBehaviour
     [SerializeField] private TextAsset dialogoJson;   // arrasta aqui o .json
     [SerializeField] private List<SpriteObjeto> spritesDoObjeto = new List<SpriteObjeto>();
 
+    [Header("Som ao clicar")]
+    [SerializeField] private AudioSource sfxClique;   // arrasta aqui o objeto "SFX" (serve de molde: clip, volume, mixer)
+
     bool isHovering = false;
     bool reading = false;
 
@@ -77,7 +80,18 @@ public class clue : MonoBehaviour
         SetOutline(false);
         isHovering = false;
 
-        if (dialog == null) return;
+        // 1) Toca o SFX primeiro, isolado de tudo o resto
+        try
+        {
+            TocarSfx();
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning("Erro ao tocar SFX: " + e.Message);
+        }
+
+        // 2) Diálogo (mesmo que falhe, o som já tocou)
+        if (dialog == null || dialogoJson == null) return;
 
         Dictionary<string, Sprite> mapaLocal = null;
         if (spritesDoObjeto != null && spritesDoObjeto.Count > 0)
@@ -92,7 +106,37 @@ public class clue : MonoBehaviour
             }
         }
 
-        dialog.IniciarDialogo(dialogoJson, mapaLocal);
+        try
+        {
+            dialog.IniciarDialogo(dialogoJson, mapaLocal);
+        }
+        catch (Exception e)
+        {
+            Debug.LogError("Erro ao iniciar diálogo em '" + name + "': " + e);
+        }
+    }
+
+    private void TocarSfx()
+    {
+        if (sfxClique == null || sfxClique.clip == null) return;
+
+        // Objeto temporário que sobrevive à mudança de cena
+        GameObject go = new GameObject("SFX_Temporario");
+        DontDestroyOnLoad(go);
+
+        AudioSource src = go.AddComponent<AudioSource>();
+        src.clip = sfxClique.clip;
+        src.outputAudioMixerGroup = sfxClique.outputAudioMixerGroup; // mantém o mixer/slider SFX
+        src.volume = sfxClique.volume;
+        src.pitch = sfxClique.pitch;
+        src.spatialBlend = 0f;
+        src.playOnAwake = false;
+        src.loop = false;
+        src.Play();
+
+        // Apaga-se sozinho quando o som acabar
+        float duracao = src.clip.length / Mathf.Max(0.01f, Mathf.Abs(src.pitch));
+        Destroy(go, duracao + 0.1f);
     }
 
     private void DialogoTerminou()
